@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #333;
+            transition: 0.3s;
+        }
+
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 230px;
+            height: 100vh;
+            background: #263a5b;
+            color: white;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+
+        .menu-button {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 8px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+
+        .menu-button:hover,
+        .menu-button.active {
+            background: #4a6fa5;
+        }
+
+
+        /* MAIN */
+
+        .main {
+            margin-left: 230px;
+            padding: 30px;
+        }
+
+
+        /* PAGES */
+
+        .page {
+            display: none;
+        }
+
+
+        .page.active {
+            display: block;
+        }
+
+
+        /* HEADER */
+
+        .top-header {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+
+        .top-header h1 {
+            margin: 0;
+            color: #263a5b;
+        }
+
+
+        .top-header p {
+            color: #777;
+            margin-bottom: 0;
+        }
+
+
+        /* CARDS */
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+
+        .card h2 {
+            margin-top: 0;
+            color: #263a5b;
+        }
+
+
+        /* DASHBOARD */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+
+        .dashboard-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+
+        .dashboard-number {
+            font-size: 35px;
+            font-weight: bold;
+            color: #4a6fa5;
+        }
+
+
+        /* FORM */
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d5d9e0;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+
+        textarea {
+            resize: vertical;
+        }
+
+
+        /* BUTTONS */
+
+        button {
+            cursor: pointer;
+        }
+
+
+        .primary-button {
+            margin-top: 18px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #4a6fa5;
+            color: white;
+        }
+
+
+        .primary-button:hover {
+            background: #395b87;
+        }
+
+
+        .edit-button {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #f0ad4e;
+            color: white;
+            margin-top: 10px;
+        }
+
+
+        .delete-button {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #d9534f;
+            color: white;
+            margin-top: 10px;
+        }
+
+
+        .complete-button {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #5cb85c;
+            color: white;
+            margin-top: 10px;
+        }
+
+
+        .favorite-button {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #777;
+            color: white;
+            margin-top: 10px;
+        }
+
+
+        .danger-button {
+            margin-top: 15px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #d9534f;
+            color: white;
+        }
+
+
+        /* LIST */
+
+        .list-item {
+            background: #f5f7fb;
+            padding: 18px;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+
+
+        .list-item h3 {
+            margin-top: 0;
+            color: #263a5b;
+        }
+
+
+        .completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+
+        .favorite {
+            border-left: 5px solid #f0ad4e;
+        }
+
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+
+        /* PROFILE */
+
+        .profile-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+
+        /* DARK THEME */
+
+        body.dark {
+            background: #1d2430;
+            color: #eee;
+        }
+
+
+        body.dark .card,
+        body.dark .top-header,
+        body.dark .dashboard-box {
+            background: #293241;
+            color: #eee;
+        }
+
+
+        body.dark .top-header h1,
+        body.dark .card h2,
+        body.dark .list-item h3 {
+            color: #dce7f7;
+        }
+
+
+        body.dark .list-item {
+            background: #343e4e;
+        }
+
+
+        body.dark input,
+        body.dark textarea,
+        body.dark select {
+            background: #343e4e;
+            color: white;
+            border-color: #566276;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 180px;
+            }
+
+
+            .main {
+                margin-left: 180px;
+                padding: 15px;
+            }
+
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .profile-box {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>📚 Teacher</h2>
+
+
+    <button class="menu-button active"
+            onclick="showPage('dashboard', this)">
+
+        🏠 Dashboard
+
+    </button>
+
+
+    <button class="menu-button"
+            onclick="showPage('students', this)">
+
+        👩‍🎓 Students
+
+    </button>
+
+
+    <button class="menu-button"
+            onclick="showPage('lessons', this)">
+
+        📚 Lessons
+
+    </button>
+
+
+    <button class="menu-button"
+            onclick="showPage('routine', this)">
+
+        📅 Daily Routine
+
+    </button>
+
+
+    <button class="menu-button"
+            onclick="showPage('notes', this)">
+
+        📝 Notes
+
+    </button>
+
+
+    <button class="menu-button"
+            onclick="showPage('ideas', this)">
+
+        💡 Teaching Ideas
+
+    </button>
+
+
+    <button class="menu-button"
+            onclick="showPage('settings', this)">
+
+        ⚙️ Settings
+
+    </button>
+
+</div>
+
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+    <div class="top-header">
+
+        <h1 id="welcomeTitle">
+            Welcome 👋
+        </h1>
+
+        <p>
+            Organize your teaching in one place.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+
+        <div class="dashboard-box">
+
+            <h2>👩‍🎓 Students</h2>
+
+            <div class="dashboard-number"
+                 id="studentCount">
+                0
+            </div>
+
+            <p>Total students</p>
+
+        </div>
+
+
+        <div class="dashboard-box">
+
+            <h2>📚 Lessons</h2>
+
+            <div class="dashboard-number"
+                 id="lessonCount">
+                0
+            </div>
+
+            <p>Total lessons</p>
+
+        </div>
+
+
+        <div class="dashboard-box">
+
+            <h2>📅 Routine</h2>
+
+            <div class="dashboard-number"
+                 id="routineCount">
+                0
+            </div>
+
+            <p>Routine items</p>
+
+        </div>
+
+
+        <div class="dashboard-box">
+
+            <h2>📝 Notes</h2>
+
+            <div class="dashboard-number"
+                 id="noteCount">
+                0
+            </div>
+
+            <p>Total notes</p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- STUDENTS -->
+
+<section id="students" class="page">
+
+    <div class="top-header">
+
+        <h1>👩‍🎓 Students</h1>
+
+        <p>
+            Add and manage your students.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Add Student</h2>
+
+
+        <label>Name</label>
+
+        <input id="studentName"
+               placeholder="Student name">
+
+
+        <label>Class</label>
+
+        <input id="studentClass"
+               placeholder="Class">
+
+
+        <label>Subject</label>
+
+        <input id="studentSubject"
+               placeholder="Subject">
+
+
+        <label>Student Notes</label>
+
+        <textarea id="studentNotes"
+                  rows="4"
+                  placeholder="Optional notes">
+        </textarea>
+
+
+        <button class="primary-button"
+                onclick="addStudent()">
+
+            + Add Student
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Student List</h2>
+
+
+        <input class="search-box"
+               id="studentSearch"
+               placeholder="🔍 Search students..."
+               oninput="renderStudents()">
+
+
+        <div id="studentList"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- LESSONS -->
+
+<section id="lessons" class="page">
+
+    <div class="top-header">
+
+        <h1>📚 Lessons</h1>
+
+        <p>
+            Create and organize your lessons.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Add Lesson</h2>
+
+
+        <label>Lesson Title</label>
+
+        <input id="lessonTitle"
+               placeholder="Lesson title">
+
+
+        <label>Subject</label>
+
+        <input id="lessonSubject"
+               placeholder="Subject">
+
+
+        <label>Class</label>
+
+        <input id="lessonClass"
+               placeholder="Class">
+
+
+        <label>Date</label>
+
+        <input id="lessonDate"
+               type="date">
+
+
+        <label>Learning Objective</label>
+
+        <textarea id="lessonObjective"
+                  rows="4"
+                  placeholder="What should students learn?">
+        </textarea>
+
+
+        <label>Lesson Notes</label>
+
+        <textarea id="lessonNotes"
+                  rows="5"
+                  placeholder="Lesson details...">
+        </textarea>
+
+
+        <button class="primary-button"
+                onclick="addLesson()">
+
+            + Add Lesson
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Lesson List</h2>
+
+
+        <input class="search-box"
+               id="lessonSearch"
+               placeholder="🔍 Search lessons..."
+               oninput="renderLessons()">
+
+
+        <div id="lessonList"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ROUTINE -->
+
+<section id="routine" class="page">
+
+    <div class="top-header">
+
+        <h1>📅 Daily Routine</h1>
+
+        <p>
+            Plan your teaching day.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Add Routine Item</h2>
+
+
+        <label>Start Time</label>
+
+        <input id="routineStart"
+               type="time">
+
+
+        <label>End Time</label>
+
+        <input id="routineEnd"
+               type="time">
+
+
+        <label>Activity</label>
+
+        <input id="routineActivity"
+               placeholder="Teaching, preparation, break...">
+
+
+        <label>Class / Student</label>
+
+        <input id="routineClass"
+               placeholder="Optional">
+
+
+        <label>Notes</label>
+
+        <textarea id="routineNotes"
+                  rows="4"
+                  placeholder="Optional notes">
+        </textarea>
+
+
+        <button class="primary-button"
+                onclick="addRoutine()">
+
+            + Add Routine
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Today's Routine</h2>
+
+        <div id="routineList"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- NOTES -->
+
+<section id="notes" class="page">
+
+    <div class="top-header">
+
+        <h1>📝 Notes</h1>
+
+        <p>
+            Keep your teaching notes organized.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>New Note</h2>
+
+
+        <label>Title</label>
+
+        <input id="noteTitle"
+               placeholder="Note title">
+
+
+        <label>Category</label>
+
+        <input id="noteCategory"
+               placeholder="Student, Lesson, General...">
+
+
+        <label>Note</label>
+
+        <textarea id="noteContent"
+                  rows="10"
+                  placeholder="Write your note...">
+        </textarea>
+
+
+        <button class="primary-button"
+                onclick="addNote()">
+
+            💾 Save Note
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Saved Notes</h2>
+
+
+        <input class="search-box"
+               id="noteSearch"
+               placeholder="🔍 Search notes..."
+               oninput="renderNotes()">
+
+
+        <div id="noteList"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- IDEAS -->
+
+<section id="ideas" class="page">
+
+    <div class="top-header">
+
+        <h1>💡 Teaching Ideas</h1>
+
+        <p>
+            Save your creative teaching ideas.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>New Teaching Idea</h2>
+
+
+        <label>Title</label>
+
+        <input id="ideaTitle"
+               placeholder="Idea title">
+
+
+        <label>Subject</label>
+
+        <input id="ideaSubject"
+               placeholder="Subject">
+
+
+        <label>Class</label>
+
+        <input id="ideaClass"
+               placeholder="Class">
+
+
+        <label>Your Idea</label>
+
+        <textarea id="ideaContent"
+                  rows="8"
+                  placeholder="Write your teaching idea...">
+        </textarea>
+
+
+        <button class="primary-button"
+                onclick="addIdea()">
+
+            💾 Save Idea
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Saved Ideas</h2>
+
+
+        <input class="search-box"
+               id="ideaSearch"
+               placeholder="🔍 Search ideas..."
+               oninput="renderIdeas()">
+
+
+        <div id="ideaList"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+    <div class="top-header">
+
+        <h1>⚙️ Settings</h1>
+
+        <p>
+            Customize and manage your Teacher Dashboard.
+        </p>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <div class="card">
+
+        <h2>👤 Teacher Profile</h2>
+
+
+        <div class="profile-box">
+
+
+            <div>
+
+                <label>Your Name</label>
+
+                <input id="teacherName"
+                       placeholder="Enter your name">
+
+            </div>
+
+
+            <div>
+
+                <label>School / Organization</label>
+
+                <input id="schoolName"
+                       placeholder="Enter school or organization">
+
+            </div>
+
+
+        </div>
+
+
+        <button class="primary-button"
+                onclick="saveProfile()">
+
+            💾 Save Profile
+
+        </button>
+
+    </div>
+
+
+
+    <!-- APPEARANCE -->
+
+    <div class="card">
+
+        <h2>🎨 Appearance</h2>
+
+
+        <label>Theme</label>
+
+
+        <select id="themeSelect"
+                onchange="changeTheme()">
+
+            <option value="light">
+                ☀️ Light
+            </option>
+
+            <option value="dark">
+                🌙 Dark
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <!-- BACKUP -->
+
+    <div class="card">
+
+        <h2>💾 Backup & Restore</h2>
+
+        <p>
+            Save your dashboard information as a file
+            so you can keep a backup.
+        </p>
+
+
+        <button class="primary-button"
+                onclick="exportData()">
+
+            📥 Export / Backup Data
+
+        </button>
+
+
+        <br>
+
+
+        <label>
+            Restore a previous backup
+        </label>
+
+
+        <input type="file"
+               id="importFile"
+               accept=".json">
+
+
+        <button class="primary-button"
+                onclick="importData()">
+
+            📤 Import Data
+
+        </button>
+
+    </div>
+
+
+
+    <!-- CLEAR -->
+
+    <div class="card">
+
+        <h2>🗑️ Clear Dashboard</h2>
+
+        <p>
+            This will remove all students, lessons,
+            routines, notes and teaching ideas.
+        </p>
+
+
+        <button class="danger-button"
+                onclick="clearAllData()">
+
+            🗑️ Clear All Data
+
+        </button>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   DATA
+========================= */
+
+let students =
+    JSON.parse(localStorage.getItem("students")) || [];
+
+
+let lessons =
+    JSON.parse(localStorage.getItem("lessons")) || [];
+
+
+let routines =
+    JSON.parse(localStorage.getItem("routines")) || [];
+
+
+let notes =
+    JSON.parse(localStorage.getItem("notes")) || [];
+
+
+let ideas =
+    JSON.parse(localStorage.getItem("ideas")) || [];
+
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function showPage(pageId, button) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(pageId)
+        .classList.add("active");
+
+
+    document
+        .querySelectorAll(".menu-button")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+}
+
+
+
+/* =========================
+   STUDENTS
+========================= */
+
+function addStudent() {
+
+    const name =
+        document.getElementById("studentName")
+        .value.trim();
+
+
+    const studentClass =
+        document.getElementById("studentClass")
+        .value.trim();
+
+
+    const subject =
+        document.getElementById("studentSubject")
+        .value.trim();
+
+
+    const studentNotes =
+        document.getElementById("studentNotes")
+        .value.trim();
+
+
+    if (!name) {
+
+        alert("Please enter the student's name.");
+
+        return;
+
+    }
+
+
+    students.push({
+
+        id: Date.now(),
+
+        name: name,
+
+        className: studentClass,
+
+        subject: subject,
+
+        notes: studentNotes
+
+    });
+
+
+    saveData();
+
+    clearStudentForm();
+
+    renderStudents();
+
+    updateDashboard();
+
+}
+
+
+
+function clearStudentForm() {
+
+    document.getElementById("studentName").value = "";
+
+    document.getElementById("studentClass").value = "";
+
+    document.getElementById("studentSubject").value = "";
+
+    document.getElementById("studentNotes").value = "";
+
+}
+
+
+
+function renderStudents() {
+
+    const list =
+        document.getElementById("studentList");
+
+
+    const search =
+        document.getElementById("studentSearch")
+        .value
+        .toLowerCase();
+
+
+    list.innerHTML = "";
+
+
+    const filtered =
+        students.filter(student =>
+
+            student.name.toLowerCase().includes(search) ||
+
+            student.className.toLowerCase().includes(search) ||
+
+            student.subject.toLowerCase().includes(search)
+
+        );
+
+
+    if (filtered.length === 0) {
+
+        list.innerHTML =
+            "<p>No students found.</p>";
+
+        return;
+
+    }
+
+
+    filtered.forEach(student => {
+
+        const div =
+            document.createElement("div");
+
+
+        div.className = "list-item";
+
+
+        div.innerHTML = `
+
+            <h3>
+                👩‍🎓 ${student.name}
+            </h3>
+
+            <p>
+                <strong>Class:</strong>
+                ${student.className || "Not added"}
+            </p>
+
+            <p>
+                <strong>Subject:</strong>
+                ${student.subject || "Not added"}
+            </p>
+
+            <p>
+                <strong>Notes:</strong>
+                ${student.notes || "No notes"}
+            </p>
+
+            <button class="edit-button"
+                    onclick="editStudent(${student.id})">
+
+                ✏️ Edit
+
+            </button>
+
+            <button class="delete-button"
+                    onclick="deleteStudent(${student.id})">
+
+                🗑️ Delete
+
+            </button>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+
+function editStudent(id) {
+
+    const student =
+        students.find(s => s.id === id);
+
+
+    if (!student) return;
+
+
+    const newName =
+        prompt(
+            "Student name:",
+            student.name
+        );
+
+
+    if (newName === null) return;
+
+
+    const newClass =
+        prompt(
+            "Class:",
+            student.className
+        );
+
+
+    if (newClass === null) return;
+
+
+    const newSubject =
+        prompt(
+            "Subject:",
+            student.subject
+        );
+
+
+    if (newSubject === null) return;
+
+
+    student.name = newName;
+
+    student.className = newClass;
+
+    student.subject = newSubject;
+
+
+    saveData();
+
+    renderStudents();
+
+}
+
+
+
+function deleteStudent(id) {
+
+    if (!confirm("Delete this student?"))
+        return;
+
+
+    students =
+        students.filter(
+            student => student.id !== id
+        );
+
+
+    saveData();
+
+    renderStudents();
+
+    updateDashboard();
+
+}
+
+
+
+/* =========================
+   LESSONS
+========================= */
+
+function addLesson() {
+
+    const title =
+        document.getElementById("lessonTitle")
+        .value.trim();
+
+
+    const subject =
+        document.getElementById("lessonSubject")
+        .value.trim();
+
+
+    const className =
+        document.getElementById("lessonClass")
+        .value.trim();
+
+
+    const date =
+        document.getElementById("lessonDate")
+        .value;
+
+
+    const objective =
+        document.getElementById("lessonObjective")
+        .value.trim();
+
+
+    const lessonNotes =
+        document.getElementById("lessonNotes")
+        .value.trim();
+
+
+    if (!title) {
+
+        alert("Please enter a lesson title.");
+
+        return;
+
+    }
+
+
+    lessons.push({
+
+        id: Date.now(),
+
+        title,
+
+        subject,
+
+        className,
+
+        date,
+
+        objective,
+
+        notes: lessonNotes
+
+    });
+
+
+    saveData();
+
+    clearLessonForm();
+
+    renderLessons();
+
+    updateDashboard();
+
+}
+
+
+
+function clearLessonForm() {
+
+    document.getElementById("lessonTitle").value = "";
+
+    document.getElementById("lessonSubject").value = "";
+
+    document.getElementById("lessonClass").value = "";
+
+    document.getElementById("lessonDate").value = "";
+
+    document.getElementById("lessonObjective").value = "";
+
+    document.getElementById("lessonNotes").value = "";
+
+}
+
+
+
+function renderLessons() {
+
+    const list =
+        document.getElementById("lessonList");
+
+
+    const search =
+        document.getElementById("lessonSearch")
+        .value
+        .toLowerCase();
+
+
+    list.innerHTML = "";
+
+
+    const filtered =
+        lessons.filter(lesson =>
+
+            lesson.title.toLowerCase().includes(search) ||
+
+            lesson.subject.toLowerCase().includes(search) ||
+
+            lesson.className.toLowerCase().includes(search)
+
+        );
+
+
+    if (filtered.length === 0) {
+
+        list.innerHTML =
+            "<p>No lessons found.</p>";
+
+        return;
+
+    }
+
+
+    filtered.forEach(lesson => {
+
+        const div =
+            document.createElement("div");
+
+
+        div.className = "list-item";
+
+
+        div.innerHTML = `
+
+            <h3>
+                📚 ${lesson.title}
+            </h3>
+
+            <p>
+                <strong>Subject:</strong>
+                ${lesson.subject || "Not added"}
+            </p>
+
+            <p>
+                <strong>Class:</strong>
+                ${lesson.className || "Not added"}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                ${lesson.date || "Not added"}
+            </p>
+
+            <p>
+                <strong>Objective:</strong>
+                ${lesson.objective || "Not added"}
+            </p>
+
+            <p>
+                <strong>Notes:</strong>
+                ${lesson.notes || "No notes"}
+            </p>
+
+            <button class="edit-button"
+                    onclick="editLesson(${lesson.id})">
+
+                ✏️ Edit
+
+            </button>
+
+            <button class="delete-button"
+                    onclick="deleteLesson(${lesson.id})">
+
+                🗑️ Delete
+
+            </button>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+
+function editLesson(id) {
+
+    const lesson =
+        lessons.find(l => l.id === id);
+
+
+    if (!lesson) return;
+
+
+    const title =
+        prompt(
+            "Lesson title:",
+            lesson.title
+        );
+
+
+    if (title === null) return;
+
+
+    lesson.title = title;
+
+
+    saveData();
+
+    renderLessons();
+
+}
+
+
+
+function deleteLesson(id) {
+
+    if (!confirm("Delete this lesson?"))
+        return;
+
+
+    lessons =
+        lessons.filter(
+            lesson => lesson.id !== id
+        );
+
+
+    saveData();
+
+    renderLessons();
+
+    updateDashboard();
+
+}
+
+
+
+/* =========================
+   ROUTINE
+========================= */
+
+function addRoutine() {
+
+    const start =
+        document.getElementById("routineStart")
+        .value;
+
+
+    const end =
+        document.getElementById("routineEnd")
+        .value;
+
+
+    const activity =
+        document.getElementById("routineActivity")
+        .value.trim();
+
+
+    const className =
+        document.getElementById("routineClass")
+        .value.trim();
+
+
+    const routineNotes =
+        document.getElementById("routineNotes")
+        .value.trim();
+
+
+    if (!activity) {
+
+        alert("Please enter an activity.");
+
+        return;
+
+    }
+
+
+    routines.push({
+
+        id: Date.now(),
+
+        start,
+
+        end,
+
+        activity,
+
+        className,
+
+        notes: routineNotes,
+
+        completed: false
+
+    });
+
+
+    saveData();
+
+    clearRoutineForm();
+
+    renderRoutine();
+
+    updateDashboard();
+
+}
+
+
+
+function clearRoutineForm() {
+
+    document.getElementById("routineStart").value = "";
+
+    document.getElementById("routineEnd").value = "";
+
+    document.getElementById("routineActivity").value = "";
+
+    document.getElementById("routineClass").value = "";
+
+    document.getElementById("routineNotes").value = "";
+
+}
+
+
+
+function renderRoutine() {
+
+    const list =
+        document.getElementById("routineList");
+
+
+    list.innerHTML = "";
+
+
+    if (routines.length === 0) {
+
+        list.innerHTML =
+            "<p>No routine items yet.</p>";
+
+        return;
+
+    }
+
+
+    routines.forEach(item => {
+
+        const div =
+            document.createElement("div");
+
+
+        div.className = "list-item";
+
+
+        if (item.completed) {
+
+            div.classList.add("completed");
+
+        }
+
+
+        div.innerHTML = `
+
+            <h3>
+                📅 ${item.activity}
+            </h3>
+
+            <p>
+                ${item.start || "--"}
+                -
+                ${item.end || "--"}
+            </p>
+
+            <p>
+                <strong>Class:</strong>
+                ${item.className || "Not added"}
+            </p>
+
+            <p>
+                ${item.notes || ""}
+            </p>
+
+            <button class="complete-button"
+                    onclick="toggleRoutine(${item.id})">
+
+                ${
+                    item.completed
+                    ? "↩️ Undo"
+                    : "✅ Complete"
+                }
+
+            </button>
+
+
+            <button class="edit-button"
+                    onclick="editRoutine(${item.id})">
+
+                ✏️ Edit
+
+            </button>
+
+
+            <button class="delete-button"
+                    onclick="deleteRoutine(${item.id})">
+
+                🗑️ Delete
+
+            </button>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+
+function toggleRoutine(id) {
+
+    const item =
+        routines.find(r => r.id === id);
+
+
+    if (!item) return;
+
+
+    item.completed =
+        !item.completed;
+
+
+    saveData();
+
+    renderRoutine();
+
+}
+
+
+
+function editRoutine(id) {
+
+    const item =
+        routines.find(r => r.id === id);
+
+
+    if (!item) return;
+
+
+    const activity =
+        prompt(
+            "Activity:",
+            item.activity
+        );
+
+
+    if (activity === null) return;
+
+
+    item.activity = activity;
+
+
+    saveData();
+
+    renderRoutine();
+
+}
+
+
+
+function deleteRoutine(id) {
+
+    if (!confirm("Delete this routine item?"))
+        return;
+
+
+    routines =
+        routines.filter(
+            item => item.id !== id
+        );
+
+
+    saveData();
+
+    renderRoutine();
+
+    updateDashboard();
+
+}
+
+
+
+/* =========================
+   NOTES
+========================= */
+
+function addNote() {
+
+    const title =
+        document.getElementById("noteTitle")
+        .value.trim();
+
+
+    const category =
+        document.getElementById("noteCategory")
+        .value.trim();
+
+
+    const content =
+        document.getElementById("noteContent")
+        .value.trim();
+
+
+    if (!title && !content) {
+
+        alert("Please write something in the note.");
+
+        return;
+
+    }
+
+
+    notes.push({
+
+        id: Date.now(),
+
+        title,
+
+        category,
+
+        content,
+
+        date:
+            new Date()
+            .toLocaleDateString()
+
+    });
+
+
+    saveData();
+
+    clearNoteForm();
+
+    renderNotes();
+
+    updateDashboard();
+
+}
+
+
+
+function clearNoteForm() {
+
+    document.getElementById("noteTitle").value = "";
+
+    document.getElementById("noteCategory").value = "";
+
+    document.getElementById("noteContent").value = "";
+
+}
+
+
+
+function renderNotes() {
+
+    const list =
+        document.getElementById("noteList");
+
+
+    const search =
+        document.getElementById("noteSearch")
+        .value
+        .toLowerCase();
+
+
+    list.innerHTML = "";
+
+
+    const filtered =
+        notes.filter(note =>
+
+            note.title.toLowerCase().includes(search) ||
+
+            note.category.toLowerCase().includes(search) ||
+
+            note.content.toLowerCase().includes(search)
+
+        );
+
+
+    if (filtered.length === 0) {
+
+        list.innerHTML =
+            "<p>No notes found.</p>";
+
+        return;
+
+    }
+
+
+    filtered.forEach(note => {
+
+        const div =
+            document.createElement("div");
+
+
+        div.className = "list-item";
+
+
+        div.innerHTML = `
+
+            <h3>
+                📝 ${note.title || "Untitled Note"}
+            </h3>
+
+            <p>
+                <strong>Category:</strong>
+                ${note.category || "General"}
+            </p>
+
+            <p>
+                ${note.content}
+            </p>
+
+            <small>
+                ${note.date}
+            </small>
+
+            <br>
+
+
+            <button class="edit-button"
+                    onclick="editNote(${note.id})">
+
+                ✏️ Edit
+
+            </button>
+
+
+            <button class="delete-button"
+                    onclick="deleteNote(${note.id})">
+
+                🗑️ Delete
+
+            </button>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+
+function editNote(id) {
+
+    const note =
+        notes.find(n => n.id === id);
+
+
+    if (!note) return;
+
+
+    const content =
+        prompt(
+            "Edit note:",
+            note.content
+        );
+
+
+    if (content === null) return;
+
+
+    note.content = content;
+
+
+    saveData();
+
+    renderNotes();
+
+}
+
+
+
+function deleteNote(id) {
+
+    if (!confirm("Delete this note?"))
+        return;
+
+
+    notes =
+        notes.filter(
+            note => note.id !== id
+        );
+
+
+    saveData();
+
+    renderNotes();
+
+    updateDashboard();
+
+}
+
+
+
+/* =========================
+   TEACHING IDEAS
+========================= */
+
+function addIdea() {
+
+    const title =
+        document.getElementById("ideaTitle")
+        .value.trim();
+
+
+    const subject =
+        document.getElementById("ideaSubject")
+        .value.trim();
+
+
+    const className =
+        document.getElementById("ideaClass")
+        .value.trim();
+
+
+    const content =
+        document.getElementById("ideaContent")
+        .value.trim();
+
+
+    if (!title && !content) {
+
+        alert("Please enter an idea.");
+
+        return;
+
+    }
+
+
+    ideas.push({
+
+        id: Date.now(),
+
+        title,
+
+        subject,
+
+        className,
+
+        content,
+
+        favorite: false
+
+    });
+
+
+    saveData();
+
+    clearIdeaForm();
+
+    renderIdeas();
+
+}
+
+
+
+function clearIdeaForm() {
+
+    document.getElementById("ideaTitle").value = "";
+
+    document.getElementById("ideaSubject").value = "";
+
+    document.getElementById("ideaClass").value = "";
+
+    document.getElementById("ideaContent").value = "";
+
+}
+
+
+
+function renderIdeas() {
+
+    const list =
+        document.getElementById("ideaList");
+
+
+    const search =
+        document.getElementById("ideaSearch")
+        .value
+        .toLowerCase();
+
+
+    list.innerHTML = "";
+
+
+    const filtered =
+        ideas.filter(idea =>
+
+            idea.title.toLowerCase().includes(search) ||
+
+            idea.subject.toLowerCase().includes(search) ||
+
+            idea.className.toLowerCase().includes(search) ||
+
+            idea.content.toLowerCase().includes(search)
+
+        );
+
+
+    if (filtered.length === 0) {
+
+        list.innerHTML =
+            "<p>No teaching ideas found.</p>";
+
+        return;
+
+    }
+
+
+    filtered.forEach(idea => {
+
+        const div =
+            document.createElement("div");
+
+
+        div.className = "list-item";
+
+
+        if (idea.favorite) {
+
+            div.classList.add("favorite");
+
+        }
+
+
+        div.innerHTML = `
+
+            <h3>
+                💡 ${idea.title || "Untitled Idea"}
+            </h3>
+
+            <p>
+                <strong>Subject:</strong>
+                ${idea.subject || "Not added"}
+            </p>
+
+            <p>
+                <strong>Class:</strong>
+                ${idea.className || "Not added"}
+            </p>
+
+            <p>
+                ${idea.content}
+            </p>
+
+
+            <button class="favorite-button"
+                    onclick="toggleFavorite(${idea.id})">
+
+                ${
+                    idea.favorite
+                    ? "⭐ Unfavorite"
+                    : "☆ Favorite"
+                }
+
+            </button>
+
+
+            <button class="edit-button"
+                    onclick="editIdea(${idea.id})">
+
+                ✏️ Edit
+
+            </button>
+
+
+            <button class="delete-button"
+                    onclick="deleteIdea(${idea.id})">
+
+                🗑️ Delete
+
+            </button>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+
+function toggleFavorite(id) {
+
+    const idea =
+        ideas.find(i => i.id === id);
+
+
+    if (!idea) return;
+
+
+    idea.favorite =
+        !idea.favorite;
+
+
+    saveData();
+
+    renderIdeas();
+
+}
+
+
+
+function editIdea(id) {
+
+    const idea =
+        ideas.find(i => i.id === id);
+
+
+    if (!idea) return;
+
+
+    const content =
+        prompt(
+            "Edit teaching idea:",
+            idea.content
+        );
+
+
+    if (content === null) return;
+
+
+    idea.content = content;
+
+
+    saveData();
+
+    renderIdeas();
+
+}
+
+
+
+function deleteIdea(id) {
+
+    if (!confirm("Delete this teaching idea?"))
+        return;
+
+
+    ideas =
+        ideas.filter(
+            idea => idea.id !== id
+        );
+
+
+    saveData();
+
+    renderIdeas();
+
+}
+
+
+
+/* =========================
+   SETTINGS
+========================= */
+
+
+/* PROFILE */
+
+function saveProfile() {
+
+    const name =
+        document.getElementById("teacherName")
+        .value.trim();
+
+
+    const school =
+        document.getElementById("schoolName")
+        .value.trim();
+
+
+    localStorage.setItem(
+        "teacherName",
+        name
+    );
+
+
+    localStorage.setItem(
+        "schoolName",
+        school
+    );
+
+
+    updateWelcome();
+
+
+    alert("Profile saved!");
+
+}
+
+
+
+/* LOAD PROFILE */
+
+function loadProfile() {
+
+    const name =
+        localStorage.getItem("teacherName")
+        || "";
+
+
+    const school =
+        localStorage.getItem("schoolName")
+        || "";
+
+
+    document.getElementById(
+        "teacherName"
+    ).value = name;
+
+
+    document.getElementById(
+        "schoolName"
+    ).value = school;
+
+
+    updateWelcome();
+
+}
+
+
+
+/* WELCOME */
+
+function updateWelcome() {
+
+    const name =
+        localStorage.getItem("teacherName");
+
+
+    const title =
+        document.getElementById(
+            "welcomeTitle"
+        );
+
+
+    if (name) {
+
+        title.textContent =
+            "Welcome, " + name + " 👋";
+
+    } else {
+
+        title.textContent =
+            "Welcome 👋";
+
+    }
+
+}
+
+
+
+/* THEME */
+
+function changeTheme() {
+
+    const theme =
+        document.getElementById(
+            "themeSelect"
+        ).value;
+
+
+    localStorage.setItem(
+        "theme",
+        theme
+    );
+
+
+    if (theme === "dark") {
+
+        document.body.classList.add("dark");
+
+    } else {
+
+        document.body.classList.remove("dark");
+
+    }
+
+}
+
+
+
+/* LOAD THEME */
+
+function loadTheme() {
+
+    const theme =
+        localStorage.getItem("theme")
+        || "light";
+
+
+    document.getElementById(
+        "themeSelect"
+    ).value = theme;
+
+
+    if (theme === "dark") {
+
+        document.body.classList.add("dark");
+
+    }
+
+}
+
+
+
+/* EXPORT DATA */
+
+function exportData() {
+
+    const backup = {
+
+        students: students,
+
+        lessons: lessons,
+
+        routines: routines,
+
+        notes: notes,
+
+        ideas: ideas,
+
+        teacherName:
+            localStorage.getItem("teacherName")
+            || "",
+
+        schoolName:
+            localStorage.getItem("schoolName")
+            || "",
+
+        theme:
+            localStorage.getItem("theme")
+            || "light"
+
+    };
+
+
+    const data =
+        JSON.stringify(
+            backup,
+            null,
+            2
+        );
+
+
+    const blob =
+        new Blob(
+            [data],
+            {
+                type:
+                    "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+
+    link.download =
+        "teacher-dashboard-backup.json";
+
+
+    link.click();
+
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+
+/* IMPORT DATA */
+
+function importData() {
+
+    const fileInput =
+        document.getElementById(
+            "importFile"
+        );
+
+
+    const file =
+        fileInput.files[0];
+
+
+    if (!file) {
+
+        alert(
+            "Please choose a backup file first."
+        );
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload = function(event) {
+
+        try {
+
+            const data =
+                JSON.parse(
+                    event.target.result
+                );
+
+
+            if (!confirm(
+                "Importing will replace your current dashboard data. Continue?"
+            )) {
+
+                return;
+
+            }
+
+
+            students =
+                data.students || [];
+
+
+            lessons =
+                data.lessons || [];
+
+
+            routines =
+                data.routines || [];
+
+
+            notes =
+                data.notes || [];
+
+
+            ideas =
+                data.ideas || [];
+
+
+            localStorage.setItem(
+                "teacherName",
+                data.teacherName || ""
+            );
+
+
+            localStorage.setItem(
+                "schoolName",
+                data.schoolName || ""
+            );
+
+
+            localStorage.setItem(
+                "theme",
+                data.theme || "light"
+            );
+
+
+            saveData();
+
+
+            loadProfile();
+
+            loadTheme();
+
+
+            renderStudents();
+
+            renderLessons();
+
+            renderRoutine();
+
+            renderNotes();
+
+            renderIdeas();
+
+            updateDashboard();
+
+
+            alert(
+                "Backup restored successfully!"
+            );
+
+
+        } catch {
+
+            alert(
+                "This file is not a valid dashboard backup."
+            );
+
+        }
+
+    };
+
+
+    reader.readAsText(file);
+
+}
+
+
+
+/* CLEAR ALL DATA */
+
+function clearAllData() {
+
+    const answer =
+        confirm(
+            "Are you sure? This will permanently remove all dashboard data from this browser."
+        );
+
+
+    if (!answer) return;
+
+
+    students = [];
+
+    lessons = [];
+
+    routines = [];
+
+    notes = [];
+
+    ideas = [];
+
+
+    localStorage.removeItem("students");
+
+    localStorage.removeItem("lessons");
+
+    localStorage.removeItem("routines");
+
+    localStorage.removeItem("notes");
+
+    localStorage.removeItem("ideas");
+
+    localStorage.removeItem("teacherName");
+
+    localStorage.removeItem("schoolName");
+
+
+    saveData();
+
+
+    loadProfile();
+
+    renderStudents();
+
+    renderLessons();
+
+    renderRoutine();
+
+    renderNotes();
+
+    renderIdeas();
+
+    updateDashboard();
+
+
+    alert(
+        "All dashboard data has been cleared."
+    );
+
+}
+
+
+
+/* =========================
+   SAVE DATA
+========================= */
+
+function saveData() {
+
+    localStorage.setItem(
+        "students",
+        JSON.stringify(students)
+    );
+
+
+    localStorage.setItem(
+        "lessons",
+        JSON.stringify(lessons)
+    );
+
+
+    localStorage.setItem(
+        "routines",
+        JSON.stringify(routines)
+    );
+
+
+    localStorage.setItem(
+        "notes",
+        JSON.stringify(notes)
+    );
+
+
+    localStorage.setItem(
+        "ideas",
+        JSON.stringify(ideas)
+    );
+
+}
+
+
+
+/* =========================
+   DASHBOARD COUNTS
+========================= */
+
+function updateDashboard() {
+
+    document.getElementById(
+        "studentCount"
+    ).textContent =
+        students.length;
+
+
+    document.getElementById(
+        "lessonCount"
+    ).textContent =
+        lessons.length;
+
+
+    document.getElementById(
+        "routineCount"
+    ).textContent =
+        routines.length;
+
+
+    document.getElementById(
+        "noteCount"
+    ).textContent =
+        notes.length;
+
+}
+
+
+
+/* =========================
+   START APPLICATION
+========================= */
+
+renderStudents();
+
+renderLessons();
+
+renderRoutine();
+
+renderNotes();
+
+renderIdeas();
+
+updateDashboard();
+
+loadProfile();
+
+loadTheme();
+
+
+</script>
+
+
+</body>
+</html>
